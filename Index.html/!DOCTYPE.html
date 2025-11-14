@@ -1,0 +1,271 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> "Departamentos en Renta"</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+    }
+
+    header {
+      background: #ff385c;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .card-content p {
+      margin: 8px 0;
+      color: #666;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #ff385c;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #333;
+      color: white;
+      margin-top: 30px;
+    }
+
+    /* ===== Modal ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      overflow-y: auto;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      width: 80%;
+      max-width: 600px;
+      text-align: center;
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+      color: red;
+      font-weight: bold;
+    }
+
+    figure {
+      margin: 0 0 15px 0;
+    }
+
+    figcaption {
+      font-size: 14px;
+      color: #444;
+      margin-top: 5px;
+      font-style: italic;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Departamentos en Renta</h1>
+    <p>Explora opciones increíbles para tu próxima estadía</p>
+  </header>
+
+  <main class="container">
+    <!-- Tarjeta 1 -->
+    <div class="card" onclick="document.getElementById('modal1').style.display='flex'">
+      <img src="https://www.construyehogar.com/wp-content/uploads/2014/10/Decoraci%C3%B3n-de-interiores-de-departamento.jpg" alt="Departamento moderno">
+      <div class="card-content">
+        <h2>Departamento Moderno</h2>
+        <p>Ubicado en el centro de la ciudad, cerca de restaurantes y cafés.</p>
+        <p class="price">$1,200 MXN / noche</p>
+      </div>
+    </div>
+
+    <!-- Tarjeta 2 -->
+    <div class="card" onclick="document.getElementById('modal2').style.display='flex'">
+      <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/517543045.jpg?k=a64b6190cf46ce0e05987ad363db0b1b5e9b35f5e91fcbec1ae8bd87e909b065&o=&hp=1" alt="Con vista al mar">
+      <div class="card-content">
+        <h2>Con Vista al Mar</h2>
+        <p>Relájate con la mejor vista al océano desde tu balcón privado.</p>
+        <p class="price">$1,800 MXN / noche</p>
+      </div>
+    </div>
+
+    <!-- Tarjeta 3 -->
+    <div class="card" onclick="document.getElementById('modal3').style.display='flex'">
+      <img src="https://news.airbnb.com/wp-content/uploads/sites/4/2023/12/01_Airbnb_RomeeStrijd_PhotoCredits_AntonVasbinder-2.jpg" alt="Casa con alberca">
+      <div class="card-content">
+        <h2>Casa con Alberca</h2>
+        <p>Espaciosa y cómoda, ideal para familias o grupos grandes.</p>
+        <p class="price">$2,500 MXN / noche</p>
+      </div>
+    </div>
+
+    <!-- Tarjeta 4 -->
+    <div class="card" onclick="document.getElementById('modal4').style.display='flex'">
+      <img src="https://i.pinimg.com/736x/77/6b/74/776b7426fd4c37547f5b59df7c3b733c.jpg" alt="Loft elegante">
+      <div class="card-content">
+        <h2>Loft elegante</h2>
+        <p>Decoración única y moderna, perfecto para una experiencia diferente.</p>
+        <p class="price">$1,600 MXN / noche</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy;2025 LA ESTANCIA</p>
+  </footer>
+<!-- Ícono de Instagram -->
+  <a href="https://www.instagram.com/laestancia.oficial/" 
+     target="_blank" 
+     style="text-decoration:none; display:inline-flex; align-items:center; gap:8px; font-size:20px; color:#000000;">
+    
+    <!-- SVG de Instagram -->
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    </svg>
+
+    Síguenos en Instagram
+  </a>
+</footer>
+
+  <!-- Modal 1 (con viñetas para cada espacio) -->
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="document.getElementById('modal1').style.display='none'">&times;</span>
+
+  
+      <figure>
+        <img src="https://www.planosdearquitectura.com/wp-content/uploads/2015/08/Dise%C3%B1o-de-dormitorio-de-departamento-moderno.jpg" alt="Recámara moderna">
+        <figcaption> Recámara</figcaption>
+      </figure>
+
+      <figure>
+        <img src="https://planner5d.com/blog/content/images/2024/05/disenos.departamentos.software.1.jpg" alt="Cocina moderna">
+        <figcaption> Cocina</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- Modal 2 -->
+<figure>
+  <div id="modal2" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="document.getElementById('modal2').style.display='none'">&times;</span>
+       <figure>
+        <img src="https://img.freepik.com/fotos-premium/sala-estar-vistas-al-mar-casa-playa-verano-lujo-gran-puerta-cristal-terraza-madera_42251-135.jpg" alt="Sala">
+        <figcaption> Sala</figcaption>
+      </figure>
+      <figure>
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/304367312.jpg?k=7404972366dedb278b42f7e4dd001af398a507fd82f2be3388a6576cf9911876&o=&hp=1" alt="Cocina">
+        <figcaption> Cocina</figcaption>
+      </figure>
+
+    </div>
+  </div>
+
+
+  <!-- Modal 3 -->
+  <div id="modal3" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="document.getElementById('modal3').style.display='none'">&times;</span>
+      <figure>
+        <img src="https://planner5d.com/blog/content/images/2024/07/casas.alberca.5.jpg" alt="Sala">
+        <figcaption> Sala</figcaption>
+      </figure>
+      <figure>
+        <img src="https://realestateclemus.com/wp-content/grand-media/image/cocina-integral-casa-venta-tigre-nuevo-vallarta.jpg" alt="Cocina">
+        <figcaption> Cocina</figcaption>
+      </figure>
+
+    </div>
+  </div>
+
+  <!-- Modal 4 -->
+  <div id="modal4" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="document.getElementById('modal4').style.display='none'">&times;</span>
+     <figure>
+        <img src="https://planner5d.com/blog/content/images/2024/02/00_LoftM50_Paola_Mar-_InteriorDesigner-7241.jpg" alt="Sala">
+        <figcaption> Sala</figcaption>
+      </figure>
+      <figure>
+        <img src="https://img.freepik.com/fotos-premium/elegante-interior-cocina-tipo-loft_700248-25973.jpg" alt="Cocina">
+        <figcaption> Cocina</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</body>
+</html>
